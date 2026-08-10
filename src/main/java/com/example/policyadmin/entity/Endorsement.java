@@ -1,0 +1,3 @@
+package com.example.policyadmin.entity;
+import com.example.policyadmin.entity.enums.*; import jakarta.persistence.*; import lombok.*; import java.math.*; import java.time.*; import java.util.*;
+@Entity @Table(name="endorsements") @Getter @Setter @NoArgsConstructor public class Endorsement { @Id @GeneratedValue private UUID id; @ManyToOne(optional=false) private Policy policy; @Enumerated(EnumType.STRING) @Column(nullable=false) private EndorsementType endorsementType; @Column(nullable=false) private String description; @Column(nullable=false,precision=19,scale=2) private BigDecimal premiumAdjustment; @Column(nullable=false) private LocalDate effectiveDate; @Column(nullable=false) private Instant createdAt; @PrePersist void init(){createdAt=Instant.now();} }

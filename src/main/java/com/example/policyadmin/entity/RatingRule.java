@@ -1,0 +1,3 @@
+package com.example.policyadmin.entity;
+import com.example.policyadmin.entity.enums.*; import jakarta.persistence.*; import lombok.*; import java.math.*; import java.time.*; import java.util.*;
+@Entity @Table(name="rating_rules") @Getter @Setter @NoArgsConstructor public class RatingRule { @Id @GeneratedValue private UUID id; @Column(nullable=false,unique=true) private String ruleKey; @Enumerated(EnumType.STRING) @Column(nullable=false) private RuleType ruleType; @Column(nullable=false,precision=19,scale=4) private BigDecimal value; @Column(nullable=false) private String description; private boolean active=true; @Column(nullable=false) private Instant updatedAt; @PrePersist @PreUpdate void touch(){updatedAt=Instant.now();} }

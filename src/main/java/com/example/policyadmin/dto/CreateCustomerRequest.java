@@ -1,0 +1,1 @@
+package com.example.policyadmin.dto; import com.example.policyadmin.entity.Address; import jakarta.validation.constraints.*; import java.time.LocalDate; public record CreateCustomerRequest(@NotBlank String firstName,@NotBlank String lastName,@Email @NotBlank String email,@NotBlank String phoneNumber,@NotNull LocalDate dateOfBirth,@NotNull Address address) {}

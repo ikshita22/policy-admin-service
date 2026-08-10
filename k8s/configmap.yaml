@@ -1,0 +1,4 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: { name: policy-admin-config }
+data: { SPRING_PROFILES_ACTIVE: docker, SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/policyadmin }

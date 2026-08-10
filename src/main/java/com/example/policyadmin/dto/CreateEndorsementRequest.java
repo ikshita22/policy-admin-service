@@ -1,0 +1,1 @@
+package com.example.policyadmin.dto; import com.example.policyadmin.entity.enums.EndorsementType; import jakarta.validation.constraints.*; import java.math.BigDecimal; public record CreateEndorsementRequest(@NotNull EndorsementType endorsementType,@NotBlank String description,@DecimalMin("0.01") BigDecimal coverageAmount,RiskProfileRequest riskProfile) {}

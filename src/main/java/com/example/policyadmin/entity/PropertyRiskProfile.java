@@ -1,0 +1,3 @@
+package com.example.policyadmin.entity;
+import com.example.policyadmin.entity.enums.*; import jakarta.persistence.*; import lombok.*; import java.math.*; import java.util.*;
+@Entity @Table(name="property_risk_profiles") @Getter @Setter @NoArgsConstructor public class PropertyRiskProfile { @Id @GeneratedValue private UUID id; @Column(nullable=false,precision=19,scale=2) private BigDecimal propertyValue; @Column(nullable=false) private Integer yearBuilt; @Enumerated(EnumType.STRING) @Column(nullable=false) private ConstructionType constructionType; @Embedded private Address address; private Integer priorClaimsCount=0; private boolean hasSecuritySystem=false; private boolean floodZone=false; }

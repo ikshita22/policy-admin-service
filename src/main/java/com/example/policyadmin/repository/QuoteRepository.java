@@ -1,0 +1,1 @@
+package com.example.policyadmin.repository; import com.example.policyadmin.entity.Quote; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface QuoteRepository extends JpaRepository<Quote,UUID>{ List<Quote> findByCustomerId(UUID customerId); }

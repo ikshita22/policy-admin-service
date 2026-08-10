@@ -1,0 +1,3 @@
+package com.example.policyadmin.entity;
+import com.example.policyadmin.entity.enums.*; import jakarta.persistence.*; import lombok.*; import java.time.*; import java.util.*;
+@Entity @Table(name="policy_status_history") @Getter @Setter @NoArgsConstructor public class PolicyStatusHistory { @Id @GeneratedValue private UUID id; @ManyToOne(optional=false) private Policy policy; @Enumerated(EnumType.STRING) private PolicyStatus previousStatus; @Enumerated(EnumType.STRING) private PolicyStatus newStatus; @Column(nullable=false) private String reason; @Column(nullable=false) private Instant changedAt; @PrePersist void init(){changedAt=Instant.now();} }

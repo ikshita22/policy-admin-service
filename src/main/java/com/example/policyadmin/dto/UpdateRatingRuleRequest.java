@@ -1,0 +1,1 @@
+package com.example.policyadmin.dto; import jakarta.validation.constraints.*; import java.math.BigDecimal; public record UpdateRatingRuleRequest(@NotNull BigDecimal value,Boolean active,String description) {}

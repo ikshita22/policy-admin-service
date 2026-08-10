@@ -1,0 +1,1 @@
+package com.example.policyadmin.repository; import com.example.policyadmin.entity.RatingRule; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface RatingRuleRepository extends JpaRepository<RatingRule,UUID>{ Optional<RatingRule> findByRuleKey(String key); List<RatingRule> findByActiveTrue(); }

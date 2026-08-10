@@ -1,0 +1,1 @@
+package com.example.policyadmin.repository; import com.example.policyadmin.entity.Endorsement; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface EndorsementRepository extends JpaRepository<Endorsement,UUID>{ List<Endorsement> findByPolicyIdOrderByCreatedAtDesc(UUID id); }

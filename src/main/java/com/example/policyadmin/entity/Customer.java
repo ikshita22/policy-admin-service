@@ -1,0 +1,3 @@
+package com.example.policyadmin.entity;
+import jakarta.persistence.*; import lombok.*; import java.time.*; import java.util.*;
+@Entity @Table(name="customers") @Getter @Setter @NoArgsConstructor public class Customer { @Id @GeneratedValue private UUID id; @Column(nullable=false) private String firstName; @Column(nullable=false) private String lastName; @Column(nullable=false,unique=true) private String email; @Column(nullable=false) private String phoneNumber; @Column(nullable=false) private LocalDate dateOfBirth; @Embedded private Address address; @Column(nullable=false,updatable=false) private Instant createdAt; @PrePersist void create(){createdAt=Instant.now();} }

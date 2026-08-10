@@ -1,0 +1,12 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: policyadmin, POSTGRES_USER: policyadmin, POSTGRES_PASSWORD: policyadmin }
+    volumes: [ postgres-data:/var/lib/postgresql/data ]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U policyadmin -d policyadmin"], interval: 5s, timeout: 5s, retries: 10 }
+  app:
+    build: .
+    environment: { SPRING_PROFILES_ACTIVE: docker, SPRING_DATASOURCE_USERNAME: policyadmin, SPRING_DATASOURCE_PASSWORD: policyadmin }
+    ports: [ "8080:8080" ]
+    depends_on: { db: { condition: service_healthy } }
+volumes: { postgres-data: {} }
